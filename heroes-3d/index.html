@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Hero 3D test</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:system-ui,sans-serif}
+#bg{position:fixed;inset:0;background:url(bg/bg6.jpg) center/cover;filter:brightness(.55) saturate(1.2)}
+#bg:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 70%,transparent 30%,rgba(0,0,0,.75) 85%)}
+canvas{position:fixed;inset:0}
+#t{position:fixed;z-index:2;left:0;right:0;bottom:6%;text-align:center;color:#fff;font-weight:900;letter-spacing:.04em;font-size:min(8vw,84px);text-shadow:0 0 30px #2f6bff,4px 4px 0 #000}
+#s{position:fixed;z-index:2;left:0;right:0;bottom:3%;text-align:center;color:#ffd24a;letter-spacing:.3em;font-size:14px}
+</style>
+
+</head><body><div id="bg"></div><div id="t">LEGENDS ASSEMBLE</div><div id="s">3D TEST · QUATERNIUS CC0 HEROES</div>
+<script type="module" src="hero.js"></script></body></html>
