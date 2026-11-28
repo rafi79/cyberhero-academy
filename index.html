@@ -4,9 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CyberHero Academy</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/orbitron-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/bg/hq.jpg" as="image">
 <style>
 :root{--bg:#06070d;--panel:#11141f;--panel2:#181c2b;--line:#262c42;--text:#eef1f8;--muted:#8d95ad;--gold:#ffd24a;--red:#ff3b4e;--green:#2fd48a;--c1:#2f6bff;--c2:#ffd24a}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -209,17 +208,166 @@ button{font-family:inherit;cursor:pointer}
 .lvl{font-size:clamp(70px,14vw,160px);color:var(--gold);line-height:.9;text-shadow:0 0 50px rgba(255,210,74,.8),6px 6px 0 #6b3f00;position:relative;z-index:3;opacity:0;animation:slam .35s cubic-bezier(.2,1.6,.4,1) .5s both}
 @media (max-width:900px){.heroes{grid-template-columns:repeat(3,1fr)}.chs{grid-template-columns:repeat(2,1fr)}.herobanner{grid-template-columns:100px 1fr}.herobanner .em{width:100px;height:100px}.herobanner .hbgo{grid-column:1/-1}}
 @media (max-width:560px){.heroes{grid-template-columns:repeat(2,1fr)}.tracks,.chs{grid-template-columns:1fr}.hb-n{font-size:36px}}
+
+/* ================= THEME v2: CYBER CINEMATIC ================= */
+@font-face{font-family:Orb;src:url(assets/fonts/orbitron-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Orb;src:url(assets/fonts/orbitron-latin-900-normal.woff2) format('woff2');font-weight:900;font-display:swap}
+@font-face{font-family:Raj;src:url(assets/fonts/rajdhani-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Raj;src:url(assets/fonts/rajdhani-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Raj;src:url(assets/fonts/rajdhani-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--bg:#04060c;--panel:rgba(10,14,28,.66);--panel2:rgba(16,22,42,.72);--line:rgba(140,170,255,.16);--text:#eef3ff;--muted:#93a0c4;--cut:14px}
+body{font-family:Raj,'Segoe UI',sans-serif;font-weight:600;font-size:17px;background:#04060c}
+.bang{font-family:Orb,'Segoe UI',sans-serif;font-weight:900;letter-spacing:.04em}
+/* city background layer */
+#bgl{position:fixed;inset:0;z-index:-2;background:#04060c var(--bgimg,url(assets/bg/hq.jpg)) center/cover no-repeat;transition:background-image .6s;filter:saturate(1.15)}
+#bgl:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,12,.55) 0%,rgba(4,6,12,.78) 45%,rgba(4,6,12,.95) 100%),radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--c1) 22%,transparent),transparent 60%)}
+#bgl:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);pointer-events:none}
+.glass{background:var(--panel);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3)}
+.cut{clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+/* top bar */
+#top{max-width:1180px;padding:14px 18px}
+.logo{font-size:17px;gap:10px;letter-spacing:.12em}
+.logo .lg{width:34px;height:34px}
+.logo b{color:var(--c2)}
+.pill{background:rgba(10,14,28,.7);border:1px solid var(--line);border-radius:6px;font-family:Orb;font-weight:700;font-size:11px;letter-spacing:.1em;padding:8px 12px}
+.ibtn{background:rgba(10,14,28,.7);border:1px solid var(--line);border-radius:6px;width:38px;height:34px;display:grid;place-items:center;color:var(--text)}
+.ibtn svg{width:18px;height:18px}
+.ibtn:hover{border-color:var(--c1);box-shadow:0 0 14px color-mix(in srgb,var(--c1) 50%,transparent)}
+/* buttons */
+.btn{font-family:Orb;font-weight:900;font-size:14px;letter-spacing:.14em;border-radius:0;padding:15px 28px;color:#0a0700;background:linear-gradient(100deg,#ffe066,#ffaa00);box-shadow:none;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);text-transform:uppercase;position:relative;transition:filter .2s,transform .1s}
+.btn:hover{filter:brightness(1.12) drop-shadow(0 0 12px rgba(255,190,0,.6))}
+.btn:active{transform:scale(.97);box-shadow:none}
+.btn.blue{background:linear-gradient(100deg,#5fa0ff,#2f5bff);color:#fff;box-shadow:none}
+.btn.red{background:linear-gradient(100deg,#ff6b78,#e0122a);color:#fff;box-shadow:none}
+.btn.ghost{background:rgba(255,255,255,.07);color:var(--text);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);border:none}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+/* onboarding: character select */
+.onb{padding-top:6px}
+.onb h1{font-size:clamp(34px,6vw,72px);line-height:1;text-shadow:none;background:linear-gradient(180deg,#fff 30%,#9fc0ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(80,140,255,.45))}
+.onb h1 span{color:transparent;background:linear-gradient(180deg,#ffe37a,#ff9d00);-webkit-background-clip:text;background-clip:text;text-shadow:none;filter:drop-shadow(0 0 20px rgba(255,170,0,.4))}
+.onb .tag{font-size:18px;letter-spacing:.06em;color:#b9c6ea;margin:10px 0 22px}
+.sel-wrap{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:22px;max-width:1120px;margin:0 auto;align-items:stretch;text-align:left}
+.showcase{position:relative;min-height:470px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 50% 70%,color-mix(in srgb,var(--hc) 45%,transparent),transparent 62%),linear-gradient(180deg,rgba(10,14,28,.35),rgba(10,14,28,.85))}
+.showcase img{position:absolute;left:50%;bottom:92px;height:calc(100% - 120px);transform:translateX(-50%);filter:drop-shadow(0 0 28px color-mix(in srgb,var(--hc) 70%,transparent));animation:heroin .5s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes heroin{from{opacity:0;transform:translate(-50%,30px) scale(.94)}}
+.showcase .plate{position:absolute;left:0;right:0;bottom:0;padding:16px 20px;background:linear-gradient(0deg,rgba(4,6,12,.95),rgba(4,6,12,0))}
+.showcase .plate .n{font-size:34px;line-height:1;color:#fff;text-shadow:0 0 22px var(--hc)}
+.showcase .plate .t{color:var(--hc2);letter-spacing:.14em;font-size:13px;font-family:Orb;font-weight:700;margin-top:6px}
+.showcase .ring{position:absolute;left:50%;bottom:78px;width:70%;height:40px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,color-mix(in srgb,var(--hc) 70%,transparent),transparent 70%);filter:blur(6px)}
+.heroes{grid-template-columns:repeat(4,1fr);gap:10px;max-width:none;margin:0}
+.hcard{border-radius:0;padding:0;border:1px solid var(--line);background:linear-gradient(180deg,rgba(16,22,42,.5),rgba(6,8,16,.9));height:206px;display:flex;flex-direction:column;justify-content:flex-end;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.hcard:before{background:radial-gradient(circle at 50% 75%,var(--hc),transparent 62%);opacity:.35}
+.hcard img{position:absolute;left:50%;bottom:30px;height:84%;transform:translateX(-50%);transition:transform .25s;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.hcard:hover img{transform:translateX(-50%) scale(1.05)}
+.hcard .nm{position:relative;font-size:13px;letter-spacing:.14em;padding:8px 0 10px;text-align:center;background:linear-gradient(0deg,rgba(4,6,12,.95),rgba(4,6,12,.4));margin:0}
+.hcard .ti{display:none}
+.hcard.sel{border-color:var(--hc);box-shadow:inset 0 0 0 2px var(--hc),inset 0 0 40px color-mix(in srgb,var(--hc) 40%,transparent)}
+.hcard.sel .nm{color:var(--hc2);background:linear-gradient(0deg,color-mix(in srgb,var(--hc) 55%,#000),rgba(4,6,12,.3))}
+.namebox{margin:22px auto 0;max-width:640px}
+.namebox input{font-family:Raj;font-weight:600;font-size:18px;border-radius:0;border:1px solid var(--line);background:rgba(10,14,28,.75);clip-path:polygon(10px 0,100% 0,100% 100%,0 100%,0 10px)}
+/* home banner */
+.herobanner{border-radius:0;padding:0 28px 0 0;border:1px solid var(--line);grid-template-columns:240px 1fr auto;min-height:250px;overflow:visible;
+ background:linear-gradient(90deg,rgba(4,6,12,.2),rgba(4,6,12,.85) 45%),url(assets/bg/home.jpg) center/cover;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+.herobanner:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 16% 80%,color-mix(in srgb,var(--c1) 55%,transparent),transparent 45%)}
+.herobanner>*{position:relative}
+.herobanner .pt{align-self:end;height:250px;display:flex;justify-content:center}
+.herobanner .pt img{height:118%;margin-top:-18%;filter:drop-shadow(0 0 26px var(--c1));animation:float 4s ease-in-out infinite}
+.hb-n{font-size:46px;color:#fff;text-shadow:0 0 24px var(--c1)}
+.hb-s{font-size:15px;letter-spacing:.08em}
+.xpbar{height:10px;border-radius:0;background:rgba(0,0,0,.55);border:1px solid var(--line);transform:skewX(-20deg)}
+.hb-meta{font-size:14px;gap:16px;flex-wrap:wrap}
+.hb-meta b{color:var(--c2);font-family:Orb;font-size:12px;letter-spacing:.08em}
+.sec{font-size:20px;letter-spacing:.16em;margin:30px 0 14px;display:flex;align-items:center;gap:12px}
+.sec:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+/* track cards */
+.tracks{gap:16px}
+.tcard{border-radius:0;padding:0;border:1px solid var(--line);min-height:250px;background:#05070e var(--tbg) center/cover;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);display:flex;flex-direction:column;justify-content:flex-end}
+.tcard:after{content:"";position:absolute;inset:0;right:0;top:0;width:auto;height:auto;border-radius:0;opacity:1;filter:none;background:linear-gradient(90deg,rgba(4,6,12,.96) 0%,rgba(4,6,12,.75) 55%,rgba(4,6,12,.15) 100%),linear-gradient(0deg,color-mix(in srgb,var(--tc) 30%,transparent),transparent 50%);z-index:0}
+.tcard:hover{border-color:var(--tc);transform:translateY(-3px)}
+.tcard>*{position:relative;z-index:1}
+.tcard .guide{position:absolute;right:10px;bottom:0;height:96%;z-index:1;filter:drop-shadow(0 0 18px var(--tc));transition:transform .3s}
+.tcard:hover .guide{transform:scale(1.04) translateY(-4px)}
+.tcard .tbody{padding:22px 40% 20px 22px}
+.tcard .tno{font-family:Orb;font-weight:700;font-size:11px;letter-spacing:.3em;color:var(--tc)}
+.tcard .tn{font-size:24px;line-height:1.05;margin-top:6px;color:#fff}
+.tcard .td{font-size:15px;color:#c3cce6;margin-top:6px}
+.tcard .tcert{font-size:12px;color:var(--muted);margin-top:10px;letter-spacing:.06em}
+.tcard .tcert b{color:#fff}
+.tprog{height:6px;border-radius:0;background:rgba(0,0,0,.6);transform:skewX(-20deg)}
+.tprog i{box-shadow:0 0 12px var(--tc)}
+.tmeta{font-size:13px}
+/* track page */
+.thero{position:relative;min-height:220px;border:1px solid var(--line);background:linear-gradient(90deg,rgba(4,6,12,.95),rgba(4,6,12,.55) 60%,rgba(4,6,12,.1)),var(--tbg) center/cover;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);padding:28px 38% 28px 28px;margin-bottom:18px;overflow:hidden}
+.thero .guide{position:absolute;right:4%;bottom:0;height:112%;filter:drop-shadow(0 0 24px var(--tc))}
+.thero h2{font-size:clamp(28px,4.4vw,48px);line-height:1;color:#fff;text-shadow:0 0 26px var(--tc);margin-top:8px}
+.thero .tno{font-family:Orb;font-weight:700;font-size:12px;letter-spacing:.3em;color:var(--tc)}
+.thero p{color:#c3cce6;margin-top:8px;font-size:17px}
+.back{font-family:Orb;font-weight:700;font-size:12px;letter-spacing:.14em;color:var(--muted)}
+.back:hover{color:#fff}
+.chs{grid-template-columns:repeat(4,1fr);gap:12px}
+.ch{border-radius:0;padding:16px;border:1px solid var(--line);background:linear-gradient(170deg,rgba(16,22,42,.82),rgba(6,8,16,.92));min-height:230px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:border-color .2s,transform .15s}
+.ch:hover{border-color:var(--c2);transform:translateY(-2px)}
+.ch .num{font-family:Orb;font-weight:900;font-size:34px;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--c2) 70%,transparent);line-height:1}
+.ch .cic{width:42px;height:42px;margin:10px 0 8px;display:grid;place-items:center;background:color-mix(in srgb,var(--c2) 18%,transparent);border:1px solid color-mix(in srgb,var(--c2) 50%,transparent);color:var(--c2);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.ch .cic svg{width:22px;height:22px}
+.ch .cn{font-size:16px;line-height:1.15;color:#fff}
+.ch .ct{font-size:15px;color:#aab4d4;margin-top:4px;font-weight:500}
+.ch .cs{font-family:Orb;font-size:10px;letter-spacing:.12em;border-radius:0;background:rgba(255,255,255,.06);color:var(--c2);text-transform:uppercase}
+.ch .go .btn{font-size:12px;padding:11px 14px}
+.ch.soon{opacity:.62}
+.ch.done{border-color:var(--green)}
+.ch.done:before{font:700 10px Orb;letter-spacing:.1em}
+.certbox{border-radius:0;border:1px dashed var(--line);background:rgba(10,14,28,.6)}
+.certbox .bang{font-size:16px !important;letter-spacing:.1em}
+/* badges / cert */
+.bd{border-radius:0;background:rgba(10,14,28,.7);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.bd .med{color:#3a2600}.bd .med svg{width:32px;height:32px}
+.bd b{font-family:Orb;font-size:11px;letter-spacing:.08em;margin-top:4px}
+.medal svg{width:60%;height:60%}
+.cert .cn,.cert .who{font-family:Orb;font-weight:900;letter-spacing:.04em}
+.cert .cn{font-size:30px}.cert .who{font-size:30px}
+.cert .id{font-family:Raj}
+.cert .pt{height:120px;margin:0 auto;display:block}
+/* player */
+.pbar{background:rgba(6,8,16,.95)}
+.pbar .pt{font-size:15px;letter-spacing:.1em}
+/* cinematics on the city */
+.cv{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.85)),radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--c1) 45%,transparent) 0%,transparent 65%),#000 url(assets/bg/cine.jpg) center/cover}
+.hn{font-size:clamp(34px,6vw,76px)}
+.ttl{font-size:clamp(16px,2.4vw,26px);letter-spacing:.12em}
+.stg{font-size:clamp(12px,1.6vw,16px);letter-spacing:.4em}
+.qt{font-family:Raj;font-weight:600;font-size:clamp(17px,2.2vw,23px)}
+.embw.pt{width:auto;height:min(40vh,340px)}
+.embw.pt img{height:100%;opacity:0;animation:slam .4s cubic-bezier(.2,1.6,.4,1) 1.15s both;filter:drop-shadow(0 0 30px var(--c1)) drop-shadow(0 0 70px color-mix(in srgb,var(--c1) 50%,transparent))}
+.mentor.pt{width:auto;height:min(38vh,320px)}
+.mentor.pt img{height:100%;filter:drop-shadow(0 0 30px var(--mc)) drop-shadow(0 0 60px var(--mc2))}
+.notdone{font-size:clamp(34px,7vw,84px)}
+.sq .w.pt{aspect-ratio:auto;height:clamp(120px,22vh,230px);display:flex;justify-content:center}
+.sq .w.pt img{height:100%;filter:drop-shadow(0 0 16px var(--hc))}
+.sq{width:auto}.sq.me .w.pt{height:clamp(150px,28vh,290px)}
+.sq .nm{font-size:clamp(9px,1vw,12px)}
+.ltitle{font-size:clamp(30px,6vw,80px)}
+.lvl{font-family:Orb !important;font-weight:900}
+@media (max-width:980px){.sel-wrap{grid-template-columns:1fr}.showcase{min-height:360px}.chs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.herobanner{grid-template-columns:150px 1fr;padding-right:16px}.herobanner .pt{height:200px}.herobanner .hbgo{grid-column:1/-1;padding:0 0 18px 18px}}
+@media (max-width:560px){.heroes{grid-template-columns:repeat(4,1fr);gap:6px}.hcard{height:130px}.hcard .nm{font-size:9px}.showcase{min-height:300px}.tracks,.chs{grid-template-columns:1fr}.hb-n{font-size:30px}.tcard .tbody{padding-right:38%}.tcard .tn{font-size:19px}.thero{padding-right:34%}}
+
+.herobanner .pt{height:250px;align-items:flex-end}
+.herobanner .pt img{height:100%;margin-top:0}
+.rays{opacity:.28 !important}
+@media (max-width:560px){#top{padding:12px}.logo{font-size:12px;letter-spacing:.08em}.logo .lg{width:26px;height:26px}#pLvl,#pStreak{display:none}.herobanner .pt{height:230px}}
 </style>
 </head>
 <body>
+<div id="bgl"></div>
 <header id="top">
-  <div class="logo bang" id="logo">🦸 CYBERHERO <b>ACADEMY</b></div>
+  <div class="logo bang" id="logo"><svg class="lg" viewBox="0 0 120 120"><path d="M60 8 L104 24 V58 C104 86 84 104 60 114 C36 104 16 86 16 58 V24 Z" fill="none" stroke="var(--c1)" stroke-width="7"/><path d="M60 30 L70 52 L94 54 L75 69 L81 93 L60 80 L39 93 L45 69 L26 54 L50 52 Z" fill="var(--c2)"/></svg>CYBERHERO <b>ACADEMY</b></div>
   <div class="pills">
     <div class="pill" id="pLvl">LV 1</div>
-    <div class="pill" id="pStreak">🔥 1</div>
-    <button class="ibtn" id="bBgm" title="Background music">🎵</button>
-    <button class="ibtn" id="bSnd" title="Sound effects">🔊</button>
-    <button class="ibtn" id="bProf" title="Badges & certificates">🏅</button>
+    <div class="pill" id="pStreak">STREAK 1</div>
+    <button class="ibtn" id="bBgm" title="Background music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
+    <button class="ibtn" id="bSnd" title="Sound effects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg></button>
+    <button class="ibtn" id="bProf" title="Badges & certificates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></button>
   </div>
 </header>
 
@@ -228,14 +376,14 @@ button{font-family:inherit;cursor:pointer}
   <section class="scr" id="s-onb"><div class="onb">
     <h1 class="bang">CYBERHERO<br><span>ACADEMY</span></h1>
     <p class="tag">Choose your hero. Learn to stop hackers. Save the digital city.</p>
-    <div class="heroes" id="heroes"></div>
-    <div class="namebox"><input id="realName" placeholder="Your real name (for certificates)" maxlength="30"><button class="btn" id="bBegin">BECOME A HERO ⚡</button></div>
+    <div class="sel-wrap"><div class="showcase cut" id="showcase"></div><div class="heroes" id="heroes"></div></div>
+    <div class="namebox"><input id="realName" placeholder="Your real name (for certificates)" maxlength="30"><button class="btn" id="bBegin">BECOME A HERO</button></div>
   </div></section>
 
   <!-- HOME -->
   <section class="scr" id="s-home">
     <div class="herobanner" id="hb"></div>
-    <div class="sec bang">⚔️ CHOOSE YOUR MISSION</div>
+    <div class="sec bang">CHOOSE YOUR TRACK</div>
     <div class="tracks" id="tracks"></div>
   </section>
 
@@ -248,7 +396,7 @@ button{font-family:inherit;cursor:pointer}
 
 <!-- PLAYER -->
 <section id="s-play">
-  <div class="pbar"><button class="btn ghost" id="bExit" style="font-size:16px;padding:6px 14px">← MAP</button><div class="pt bang" id="pTitle"></div><div class="pill" id="pXp2">⭐ 0 XP</div></div>
+  <div class="pbar"><button class="btn ghost" id="bExit" style="font-size:16px;padding:6px 14px">← MAP</button><div class="pt bang" id="pTitle"></div><div class="pill" id="pXp2">0 XP</div></div>
   <iframe id="frame" title="Game" allow="autoplay"></iframe>
 </section>
 
@@ -302,35 +450,59 @@ function emblem(h){
 const CAPE=c=>`<svg class="cape" viewBox="0 0 200 200" preserveAspectRatio="none"><path d="M40 10 C70 0 130 0 160 10 L195 190 C160 175 130 198 100 182 C70 198 40 175 5 190 Z" fill="${c}" opacity=".9"/><path d="M40 10 C70 0 130 0 160 10 L150 40 C120 30 80 30 50 40 Z" fill="rgba(0,0,0,.35)"/></svg>`;
 
 /* ======================= CURRICULUM ======================= */
+const PT=id=>`assets/heroes/${id}.webp`;
+const GI={ /* game-type icons */
+ swipe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="11" height="15" rx="1.5"/><path d="M9 3h10.5A1.5 1.5 0 0 1 21 4.5V17"/><path d="M6 13.5h5M8.5 11v5"/></svg>',
+ platformer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 21h6v-5h6v-5h8"/><circle cx="7" cy="7" r="2.5"/><path d="M15 3l2 3"/></svg>',
+ shooter:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg>',
+ detective:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6.5 6.5"/><path d="M7.5 10a2.5 2.5 0 0 1 2.5-2.5"/></svg>',
+ runner:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="4" r="2"/><path d="M6 22l4-7 3 2v5M8 11l3-3 4 2 3 3M3 13h4M2 17h4"/></svg>',
+ tower:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 22V9h3V6h3v3h4V6h3v3h3v13z"/><path d="M10 22v-5h4v5"/></svg>',
+ builder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M10 3h4v3a2 2 0 1 0 4 0V3h3v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 1 0-4 0v3H3v-7h3a2 2 0 1 0 0-4H3V3h7z"/></svg>',
+ sorting:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 15l2 6h4l2-6zM13 15l2 6h4l2-6z"/><path d="M12 2v7M9 6l3 3 3-3"/></svg>',
+ chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 4h14v10H8l-5 4z"/><path d="M17 8h4v10l-3-2.5h-8V14"/></svg>',
+ clue:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+ trainer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/><circle cx="12" cy="3" r="1"/></svg>'};
+const GT={swipe:'Swipe',platformer:'Platformer',shooter:'Shooter',detective:'Detective story',runner:'Runner',tower:'Tower defense',builder:'Builder puzzle',sorting:'Sorting',chat:'Chat simulator',clue:'Spot the clue',trainer:'Trainer sim'};
+const C_=(id,n,topic,g,extra)=>Object.assign({id,n,topic,g,style:GT[g],ic:GI[g]},extra||{});
 const TRACKS=[
- {id:'t1',name:'CYBER SAFETY',icon:'🛡️',c:'#2f6bff',desc:'Protect yourself online',cert:'Cyber Safe Citizen',ch:[
-  {id:'t1c1',n:'Password Fortress',topic:'Passwords & 2-step login',style:'Block puzzle',ic:'🧱'},
-  {id:'t1c2',n:'Phish Swipe',topic:'Spotting phishing & scams',style:'Swipe game',ic:'🎣',game:'games/phish-swipe.html',badge:'PHISHING SLAYER'},
-  {id:'t1c3',n:'Chat Trap',topic:'Scams & social engineering',style:'Chat story',ic:'💬'},
-  {id:'t1c4',n:'Data Runner',topic:'Safe browsing & links',style:'Endless runner',ic:'🏃'},
-  {id:'t1c5',n:'Overshare',topic:'Social media privacy',style:'Detective',ic:'🕵️'},
-  {id:'t1c6',n:'Malware Hunter',topic:'Where malware hides',style:'Platformer',ic:'🍄',game:'games/malware-hunter.html',badge:'MALWARE HUNTER'}]},
- {id:'t2',name:'CYBER DEFENDER',icon:'🔐',c:'#ff4d2e',desc:'Understand and defend systems',cert:'Junior Cyber Defender',ch:[
-  {id:'t2c1',n:'Packet Blast',topic:'How the internet works',style:'Block puzzle',ic:'📦'},
-  {id:'t2c2',n:'Firewall Defense',topic:'Firewalls & networks',style:'Tower defense',ic:'🏰'},
-  {id:'t2c3',n:'Crypto Escape',topic:'Encryption',style:'Escape room',ic:'🔑'},
-  {id:'t2c4',n:'Malware Outbreak',topic:'Spotting threats fast',style:'Action shooter',ic:'🎯',game:'games/malware-outbreak.html',badge:'OUTBREAK STOPPER'},
-  {id:'t2c5',n:'Fix the Shop',topic:'Website security',style:'Puzzle',ic:'🛒'},
-  {id:'t2c6',n:'SOC Rush',topic:'Responding to attacks',style:'Time management',ic:'🚨'}]},
- {id:'t3',name:'MACHINE LEARNING',icon:'🤖',c:'#14c38e',desc:'Understand how AI learns',cert:'AI Explorer',ch:[
-  {id:'t3c1',n:'Data Sorter',topic:'What is data?',style:'Sort puzzle',ic:'🧺'},
-  {id:'t3c2',n:'Robot Pet Trainer',topic:'How AI learns',style:'Pet sim',ic:'🐶'},
-  {id:'t3c3',n:'The Cheating Robot',topic:'Testing & overfitting',style:'Story puzzle',ic:'📚'},
-  {id:'t3c4',n:'Slingshot Learner',topic:'Learning from mistakes',style:'Physics',ic:'🎯'},
-  {id:'t3c5',n:'Merge the Model',topic:'Neural networks',style:'Merge game',ic:'🧠'},
-  {id:'t3c6',n:'AI Judge',topic:'Bias & fairness',style:'Inspector',ic:'⚖️'}]},
- {id:'t4',name:'AI SECURITY',icon:'⚡',c:'#7b4dff',desc:'Attack and defend AI',cert:'AI Security Specialist',ch:[
-  {id:'t4c1',n:'Guard Bot',topic:'Prompt injection',style:'Talk-your-way-in',ic:'🤖'},
-  {id:'t4c2',n:'Real or Fake?',topic:'Deepfakes',style:'Swipe game',ic:'🎭'},
-  {id:'t4c3',n:'Poison Patrol',topic:'Data poisoning',style:'Defense',ic:'☠️'},
-  {id:'t4c4',n:'Pixel Trick',topic:'Fooling AI vision',style:'Paint puzzle',ic:'🎨'},
-  {id:'t4c5',n:'Agent Keys',topic:'AI agents & permissions',style:'Puzzle',ic:'🗝️'},
-  {id:'t4c6',n:'The Shadow Files',topic:'Final case: AI crimes',style:'Detective + boss',ic:'🕵️',game:'games/shadow-files.html',badge:'SHADOW HUNTER'}]}
+ {id:'t1',no:'01',name:'CYBERSECURITY',guide:'aegis',bg:'cyber',c:'#2f8bff',desc:'Protect your accounts, devices and money',cert:'Cyber Defender',ch:[
+  C_('t1c1','Password Fortress','Passwords and passphrases','tower'),
+  C_('t1c2','Code Guard','2-step login','builder'),
+  C_('t1c3','Phish Swipe','Spot fake emails and texts','swipe',{game:'games/phish-swipe.html',badge:'PHISHING SLAYER'}),
+  C_('t1c4','Chat Trap','Scams and manipulation','chat'),
+  C_('t1c5','Data Runner','Safe browsing','runner'),
+  C_('t1c6','Malware Outbreak','Malware and dangerous files','shooter',{game:'games/malware-outbreak.html',badge:'OUTBREAK STOPPER'}),
+  C_('t1c7','Permission Patrol','Phone security','sorting'),
+  C_('t1c8','Overshare','Social media privacy','clue'),
+  C_('t1b1','Malware Hunter','Bonus: where malware hides','platformer',{game:'games/malware-hunter.html',badge:'MALWARE HUNTER',bonus:true})]},
+ {id:'t2',no:'02',name:'MACHINE LEARNING',guide:'volt',bg:'ml',c:'#14d39a',desc:'How machines learn from data',cert:'ML Explorer',ch:[
+  C_('t2c1','Robot Pet Trainer','What machine learning is','trainer'),
+  C_('t2c2','Label Factory','Data and labels','sorting'),
+  C_('t2c3','Sort Squad','Sorting and predicting','swipe'),
+  C_('t2c4','Exam Day','Training and testing','runner'),
+  C_('t2c5','Memory Trap','Overfitting','platformer'),
+  C_('t2c6','Feed Builder','Recommendations','builder'),
+  C_('t2c7','Fair Judge','Bias and fairness','detective'),
+  C_('t2c8','Brain Builder','Neural networks','tower')]},
+ {id:'t3',no:'03',name:'GENERATIVE AI',guide:'phoenix',bg:'genai',c:'#ff8a2b',desc:'How AI writes, draws and talks',cert:'GenAI Creator',ch:[
+  C_('t3c1','Next Word','How chatbots work','runner'),
+  C_('t3c2','Prompt Chef','Prompting basics','builder'),
+  C_('t3c3','Truth Detective','Hallucinations','detective'),
+  C_('t3c4','Noise to Picture','AI images','shooter'),
+  C_('t3c5','Studio Remix','AI voice, music and video','sorting'),
+  C_('t3c6','Sidekick Quest','AI for study and work','platformer'),
+  C_('t3c7','Real or Fake?','Spot AI-made content','clue'),
+  C_('t3c8','Bot Builder','Build your own AI helper','chat')]},
+ {id:'t4',no:'04',name:'AI SECURITY',guide:'nightwatch',bg:'aisec',c:'#a04dff',desc:'How attackers trick AI, and how to stop them',cert:'AI Guardian',ch:[
+  C_('t4c1',"Don't Feed the Bot",'What never to give AI','swipe'),
+  C_('t4c2','Prompt Heist','Prompt injection','clue'),
+  C_('t4c3','Guardrail Run','Jailbreaks and guardrails','runner'),
+  C_('t4c4','Poisoned Well','Data poisoning','tower'),
+  C_('t4c5','Sticker Attack','Fooling AI vision','builder'),
+  C_('t4c6','Agent Leash','AI agents with too much power','trainer'),
+  C_('t4c7','Clone Call','Deepfake and voice-clone scams','chat'),
+  C_('t4c8','The Shadow Files','Final case: AI crimes','detective',{game:'games/shadow-files.html',badge:'SHADOW HUNTER'})]}
 ];
 const ALLCH=TRACKS.flatMap(t=>t.ch.map(c=>Object.assign(c,{track:t})));
 
@@ -440,58 +612,62 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)bgmStop();e
 /* ======================= UI ======================= */
 let playing=null;
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200);}
-function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');$('top').classList.toggle('on',id!=='s-onb');window.scrollTo({top:0});}
-function pills(){$('pLvl').textContent='LV '+lvlOf(S.xp);$('pStreak').textContent='🔥 '+(S.streak.n||1);$('pXp2').textContent='⭐ '+S.xp+' XP';}
+function setBg(name){document.documentElement.style.setProperty('--bgimg',`url(assets/bg/${name}.jpg)`);}
+function show(id){if(id==='s-onb')setBg('hq');else if(id==='s-home'||id==='s-prof')setBg('home');document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');$('top').classList.toggle('on',id!=='s-onb');window.scrollTo({top:0});}
+function pills(){$('pLvl').textContent='LV '+lvlOf(S.xp);$('pStreak').textContent='STREAK '+(S.streak.n||1);$('pXp2').textContent=S.xp+' XP';}
 
 let selHero=S.hero||'aegis';
 function renderOnb(){
-  $('heroes').innerHTML=HEROES.map(h=>`<div class="hcard ${h.id===selHero?'sel':''}" data-h="${h.id}" style="--hc:${h.c1}"><div class="em">${emblem(h)}</div><div class="nm bang">${h.name}</div><div class="ti">${h.title}</div></div>`).join('');
+  const sh=HEROES.find(h=>h.id===selHero)||HEROES[0];
+  $('showcase').style.cssText=`--hc:${sh.c1};--hc2:${sh.c2}`;
+  $('showcase').innerHTML=`<div class="ring"></div><img src="${PT(sh.id)}" alt="${sh.name}"><div class="plate"><div class="n bang">${sh.name}</div><div class="t">${sh.title.toUpperCase()}</div></div>`;
+  $('heroes').innerHTML=HEROES.map(h=>`<div class="hcard ${h.id===selHero?'sel':''}" data-h="${h.id}" style="--hc:${h.c1};--hc2:${h.c2}"><img src="${PT(h.id)}" alt="" loading="lazy"><div class="nm bang">${h.name}</div><div class="ti">${h.title}</div></div>`).join('');
   document.querySelectorAll('.hcard').forEach(c=>c.onclick=()=>{selHero=c.dataset.h;sfxClick();renderOnb();});
   $('realName').value=S.name||'';
 }
 $('bBegin').onclick=()=>{ac();S.hero=selHero;S.name=$('realName').value.trim()||H().name;touchStreak();save();setHeroColors();bgmStart();
   queue({type:'intro'});renderHome();show('s-home');};
 
-function trackStats(t){const avail=t.ch.filter(c=>c.game),done=avail.filter(c=>S.done[c.id]);return{avail:avail.length,done:done.length,total:t.ch.length};}
+function trackStats(t){const avail=t.ch.filter(c=>c.game&&!c.bonus),done=avail.filter(c=>S.done[c.id]);return{avail:avail.length,done:done.length,total:t.ch.length};}
 function renderHome(){
   const h=H(),L=lvlOf(S.xp),p=(S.xp-xpFor(L))/(xpFor(L+1)-xpFor(L))*100;
-  $('hb').innerHTML=`<div class="em">${emblem(h)}</div>
+  $('hb').innerHTML=`<div class="pt"><img src="${PT(h.id)}" alt=""></div>
    <div><div class="hb-s">WELCOME BACK, HERO</div><div class="hb-n bang">${h.name}</div><div class="hb-s">${esc(S.name)} · ${h.title}</div>
     <div class="xpbar"><i style="width:${Math.max(3,p)}%"></i></div>
-    <div class="hb-meta"><span>⚡ LEVEL ${L}</span><span>⭐ ${S.xp} XP</span><span>🔥 ${S.streak.n||1}-day streak</span><span>🏅 ${Object.keys(S.done).length} badges</span></div></div>
-   <div class="hbgo"><button class="btn" id="bCont">▶ CONTINUE MISSION</button></div>`;
+    <div class="hb-meta"><span><b>LEVEL</b> ${L}</span><span><b>XP</b> ${S.xp}</span><span><b>STREAK</b> ${S.streak.n||1} days</span><span><b>BADGES</b> ${Object.keys(S.done).length}</span></div></div>
+   <div class="hbgo"><button class="btn" id="bCont">CONTINUE MISSION</button></div>`;
   $('bCont').onclick=()=>{const nx=ALLCH.find(c=>c.game&&!S.done[c.id])||ALLCH.find(c=>c.game);openChapter(nx);};
-  $('tracks').innerHTML=TRACKS.map(t=>{const s=trackStats(t);return `<div class="tcard" data-t="${t.id}" style="--tc:${t.c}"><div class="ic">${t.icon}</div><div class="tn bang">${t.name}</div><div class="td">${t.desc}</div>
-    <div class="tprog"><i style="width:${s.avail?s.done/s.avail*100:0}%"></i></div><div class="tmeta">${s.done}/${s.avail} missions cleared · ${s.total} chapters ${s.avail<s.total?'· more coming soon':''}</div></div>`;}).join('');
+  $('tracks').innerHTML=TRACKS.map(t=>{const s=trackStats(t);return `<div class="tcard" data-t="${t.id}" style="--tc:${t.c};--tbg:url(assets/bg/${t.bg}.jpg)"><img class="guide" src="${PT(t.guide)}" alt="" loading="lazy"><div class="tbody"><div class="tno">TRACK ${t.no}</div><div class="tn bang">${t.name}</div><div class="td">${t.desc}</div>
+    <div class="tprog" style="margin-top:14px"><i style="width:${s.avail?s.done/s.avail*100:0}%"></i></div><div class="tmeta">${s.avail?`${s.done}/${s.avail} playable cleared · `:'Games coming soon · '}${t.ch.filter(c=>!c.bonus).length} chapters</div><div class="tcert">CERTIFICATE · <b>${t.cert.toUpperCase()}</b></div></div></div>`;}).join('');
   document.querySelectorAll('.tcard').forEach(c=>c.onclick=()=>{sfxClick();renderTrack(TRACKS.find(t=>t.id===c.dataset.t));});
   pills();
 }
 function renderTrack(t){
   const s=trackStats(t);
   $('s-track').innerHTML=`<button class="back" id="bBack">← BACK TO HQ</button>
-   <div class="thead"><div class="ic">${t.icon}</div><div><h2 class="bang" style="color:${t.c}">${t.name}</h2><div style="color:var(--muted)">${t.desc} · ${s.done}/${s.avail} cleared</div></div></div>
+   <div class="thero" style="--tc:${t.c};--tbg:url(assets/bg/${t.bg}.jpg)"><img class="guide" src="${PT(t.guide)}" alt=""><div class="tno">TRACK ${t.no} · GUIDE ${HEROES.find(x=>x.id===t.guide).name}</div><h2 class="bang">${t.name}</h2><p>${t.desc}</p><p style="font-size:14px;color:var(--muted)">${s.avail?`${s.done}/${s.avail} playable missions cleared`:'Games coming soon'} · 8 chapters · 8 different game types</p></div>
    <div class="chs">${t.ch.map((c,i)=>`<div class="ch ${c.game?'':'soon'} ${S.done[c.id]?'done':''}" style="--c2:${t.c}">
-     <div class="num bang">CHAPTER ${i+1}</div><div class="cic">${c.ic}</div><div class="cn bang">${c.n}</div><div class="ct">${c.topic}</div><span class="cs">${c.style}</span>
-     <div class="go">${c.game?`<button class="btn ${S.done[c.id]?'ghost':''}" data-c="${c.id}">${S.done[c.id]?'↻ REPLAY':'▶ PLAY'}</button>`:`<button class="btn ghost" disabled>🔒 COMING SOON</button>`}</div></div>`).join('')}</div>
-   <div class="certbox"><div><div class="bang" style="font-size:24px">📜 ${t.cert.toUpperCase()} CERTIFICATE</div><div style="color:var(--muted);font-size:14px">${s.avail?`Clear all ${s.avail} available missions to earn your Season 1 certificate.`:'This track is coming soon.'}</div></div>
+     <div class="num">${c.bonus?'B':String(i+1).padStart(2,'0')}</div><div class="cic">${c.ic}</div><div class="cn bang">${c.n}</div><div class="ct">${c.topic}</div><span class="cs">${c.style}</span>
+     <div class="go">${c.game?`<button class="btn ${S.done[c.id]?'ghost':''}" data-c="${c.id}">${S.done[c.id]?'REPLAY':'PLAY'}</button>`:`<button class="btn ghost" disabled>COMING SOON</button>`}</div></div>`).join('')}</div>
+   <div class="certbox"><div><div class="bang" style="font-size:24px">${t.cert.toUpperCase()} CERTIFICATE</div><div style="color:var(--muted);font-size:14px">${s.avail?`Clear all ${s.avail} playable missions to earn this certificate.`:'This track is coming soon.'}</div></div>
      ${S.certs[t.id]?`<button class="btn blue" id="bCert">VIEW CERTIFICATE</button>`:`<div class="pill">${s.done}/${s.avail||0}</div>`}</div>`;
   $('bBack').onclick=()=>{renderHome();show('s-home');};
   document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>openChapter(ALLCH.find(c=>c.id===b.dataset.c)));
   if($('bCert'))$('bCert').onclick=()=>renderProfile(t.id);
-  show('s-track');
+  setBg(t.bg);show('s-track');
 }
 function renderProfile(focus){
   const h=H();
   $('s-prof').innerHTML=`<button class="back" id="bBack2">← BACK TO HQ</button>
-   <div class="sec bang" style="margin-top:0">🏅 BADGES</div>
+   <div class="sec bang" style="margin-top:0">BADGES</div>
    <div class="badges">${ALLCH.filter(c=>c.game).map(c=>`<div class="bd ${S.done[c.id]?'':'lock'}"><div class="med">${c.ic}</div><b>${c.badge}</b><span style="font-size:12px;color:var(--muted)">${S.done[c.id]?'Unlocked':'Clear '+c.n}</span></div>`).join('')}</div>
-   <div class="sec bang">📜 CERTIFICATES</div>
+   <div class="sec bang">CERTIFICATES</div>
    ${TRACKS.filter(t=>S.certs[t.id]).map(t=>certHTML(t)).join('')||'<p style="color:var(--muted)">Clear every available mission in a track to earn its certificate.</p>'}`;
   $('bBack2').onclick=()=>{renderHome();show('s-home');};
   show('s-prof'); if(focus){const el=document.getElementById('cert-'+focus);if(el)el.scrollIntoView({behavior:'smooth'});}
 }
-function certHTML(t){const c=S.certs[t.id],h=H();return `<div class="cert" id="cert-${t.id}"><div class="em">${emblem(h)}</div>
-  <div style="letter-spacing:4px;font-size:12px;margin-top:6px">CYBERHERO ACADEMY · SEASON 1</div><div class="cn">${t.cert.toUpperCase()}</div>
+function certHTML(t){const c=S.certs[t.id],h=H();return `<div class="cert" id="cert-${t.id}"><img class="pt" src="${PT(h.id)}" alt="">
+  <div style="letter-spacing:4px;font-size:12px;margin-top:6px">CYBERHERO ACADEMY</div><div class="cn">${t.cert.toUpperCase()}</div>
   <div>This certifies that</div><div class="who">${esc(S.name)}</div><div>known as hero <b>${h.name}</b>, has completed every mission in the <b>${t.name}</b> track.</div>
   <div class="id">CERTIFICATE ID: ${c.id} · ISSUED ${c.date}</div></div>`;}
 $('bProf').onclick=()=>{sfxClick();renderProfile();};
@@ -500,7 +676,7 @@ $('logo').onclick=()=>{if(!S.hero)return;renderHome();show('s-home');};
 /* ======================= PLAYER ======================= */
 function openChapter(c){
   if(!c||!c.game)return; sfxClick(); playing=c; bgmStop();
-  $('pTitle').textContent=c.ic+' '+c.n; pills();
+  $('pTitle').textContent=c.n.toUpperCase(); pills();
   const f=$('frame'); f.src=c.game; $('s-play').classList.add('on');
   f.onload=()=>{try{f.contentWindow.focus();}catch(e){}};
 }
@@ -515,7 +691,7 @@ window.addEventListener('message',e=>{
   else if(d.type==='complete'){
     const c=playing, first=!S.done[c.id]; S.done[c.id]=true; const xp=first?500:150; gainXP(xp);
     queue({type:'legend',badge:c.badge,ic:c.ic,xp,first});
-    const t=c.track,s=trackStats(t); if(first&&s.avail&&s.done===s.avail&&!S.certs[t.id]){S.certs[t.id]={id:'CHA-'+Math.random().toString(36).slice(2,6).toUpperCase()+'-'+Date.now().toString(36).slice(-5).toUpperCase(),date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})};queue({type:'assemble',track:t});queue({type:'cert',track:t});}
+    const t=c.track,s=trackStats(t); if(first&&!c.bonus&&s.avail&&s.done===s.avail&&!S.certs[t.id]){S.certs[t.id]={id:'CHA-'+Math.random().toString(36).slice(2,6).toUpperCase()+'-'+Date.now().toString(36).slice(-5).toUpperCase(),date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})};queue({type:'assemble',track:t});queue({type:'cert',track:t});}
     save();
   }
 });
@@ -538,12 +714,12 @@ function nextCine(){
     const intro=o.type==='intro';
     C.innerHTML=`<div class="cv shake"><div class="bar t"></div><div class="bar b"></div><div class="rays"></div>${sparks(26)}
       <div class="stg bang">${intro?'A NEW HERO RISES':esc(o.stage).toUpperCase()}</div>
-      <div class="embw">${CAPE(h.c1)}${emblem(h)}</div>
+      <div class="embw pt"><img src="${PT(h.id)}" alt=""></div>
       <div class="hn bang">${h.name}</div>
       <div class="ttl bang">${intro?h.title.toUpperCase():esc(o.title).toUpperCase()}</div>
       <div class="qt" id="qt"></div>
       ${intro?'':`<div class="xg bang">+${o.xp} XP</div>`}
-      <div class="cbtns"><button class="btn" id="cGo">${intro?'START MY MISSION ⚡':'CONTINUE ▶'}</button></div><div class="flash"></div></div>`;
+      <div class="cbtns"><button class="btn" id="cGo">${intro?'START MY MISSION':'CONTINUE'}</button></div><div class="flash"></div></div>`;
     sfxVictory(false); typeQ(intro?'The city needs a hero who understands the enemy. That hero is you.':pick(WIN_Q),2000);
     $('cGo').onclick=()=>close(); ready(2700,()=>close());
   }
@@ -554,7 +730,7 @@ function nextCine(){
       <div class="hn bang" style="font-size:clamp(34px,6vw,70px)">${esc(o.badge)}</div>
       <div class="ttl bang">${h.name} · LEVEL ${lvlOf(S.xp)}</div>
       <div class="qt" id="qt"></div><div class="xg bang">+${o.xp} XP</div>
-      <div class="cbtns"><button class="btn" id="cGo">CONTINUE ▶</button><button class="btn blue" id="cShare">📤 SHARE MY WIN</button></div><div class="flash"></div></div>`;
+      <div class="cbtns"><button class="btn" id="cGo">CONTINUE</button><button class="btn blue" id="cShare">SHARE MY WIN</button></div><div class="flash"></div></div>`;
     sfxVictory(true); typeQ(pick(WIN_Q),2000);
     $('cGo').onclick=()=>close();
     $('cShare').onclick=async()=>{const txt=`🦸 I just earned the "${o.badge}" badge as ${h.name} on CyberHero Academy! Level ${lvlOf(S.xp)} ⚡ Can you beat me?`;
@@ -565,14 +741,14 @@ function nextCine(){
     C.innerHTML=`<div class="cv"><div class="rays" style="animation:spin 10s linear infinite"></div>${sparks(30)}
       <div class="stg bang" style="animation-delay:0s">POWER UP!</div><div class="lvl bang">LEVEL ${o.lvl}</div>
       <div class="ttl bang" style="animation-delay:.9s">${h.name} GROWS STRONGER</div>
-      <div class="cbtns" style="animation-delay:1.4s"><button class="btn" id="cGo">⚡ AWESOME</button></div></div>`;
+      <div class="cbtns" style="animation-delay:1.4s"><button class="btn" id="cGo">AWESOME</button></div></div>`;
     sfxLevel(); $('cGo').onclick=()=>close(); ready(1400,()=>close());
   }
   else if(o.type==='cert'){
     C.innerHTML=`<div class="cv" style="overflow:auto;justify-content:flex-start;padding-top:12vh">${confetti(80)}
-      <div class="stg bang" style="animation-delay:0s">🏆 TRACK COMPLETE</div>
+      <div class="stg bang" style="animation-delay:0s">TRACK COMPLETE</div>
       <div style="width:100%;animation:pop .5s ease .4s both">${certHTML(o.track)}</div>
-      <div class="cbtns" style="animation-delay:1s"><button class="btn" id="cGo">CONTINUE ▶</button></div></div>`;
+      <div class="cbtns" style="animation-delay:1s"><button class="btn" id="cGo">CONTINUE</button></div></div>`;
     sfxVictory(true); $('cGo').onclick=()=>close();
   }
   else if(o.type==='banish'){
@@ -580,12 +756,12 @@ function nextCine(){
     const line=MENTOR[m.id].l[Math.floor(d/others.length)%MENTOR[m.id].l.length]; S.deaths=d+1; save();
     C.innerHTML=`<div class="cv comeback" style="--mc:${m.c1};--mc2:${m.c2}"><div class="cb-red"></div><div class="cb-glitch bang">SYSTEM DOWN</div>
       <div class="cb-light"></div><div class="cb-beam"></div>${sparks(22)}
-      <div class="mentor">${CAPE(m.c1)}${emblem(m)}</div>
+      <div class="mentor pt"><img src="${PT(m.id)}" alt=""></div>
       <div class="mname bang">${m.name} HAS ARRIVED</div>
       <div class="notdone bang">YOU'RE NOT DONE.</div>
       <div class="bubble" id="qt"></div>
       <div class="cb-who">${esc(o.game).toUpperCase()}</div>
-      <div class="cbtns"><button class="btn" id="cRise" style="background:${m.c1}">⚡ RISE AGAIN</button><button class="btn ghost" id="cMap">BACK TO MAP</button></div></div>`;
+      <div class="cbtns"><button class="btn" id="cRise" style="background:${m.c1}">RISE AGAIN</button><button class="btn ghost" id="cMap">BACK TO MAP</button></div></div>`;
     sfxDown(); sfxArrive();
     setTimeout(()=>{const el=$('qt');if(!el)return;let k=0;const iv=setInterval(()=>{if(!document.body.contains(el)){clearInterval(iv);return;}el.textContent=line.slice(0,++k);if(k>=line.length)clearInterval(iv);},26);speak(line,m.id);},2400);
     const stop=()=>{try{speechSynthesis.cancel();}catch(e){}};
@@ -594,7 +770,7 @@ function nextCine(){
   }
   else if(o.type==='assemble'){
     const team=[...HEROES.filter(x=>x.id!==h.id)]; team.splice(Math.floor(team.length/2),0,h);
-    const sq=team.map((x,i)=>`<div class="sq ${x.id===h.id?'me':''}" style="--hc:${x.c1};--d:${1+i*.32}s"><div class="w">${CAPE(x.c1)}${emblem(x)}</div><div class="nm bang">${x.name}</div></div>`).join('');
+    const sq=team.map((x,i)=>`<div class="sq ${x.id===h.id?'me':''}" style="--hc:${x.c1};--d:${1+i*.32}s"><div class="w pt"><img src="${PT(x.id)}" alt=""></div><div class="nm bang">${x.name}</div></div>`).join('');
     const tEnd=1+team.length*.32;
     C.innerHTML=`<div class="cv assemble shake"><div class="rays" style="animation:spin 14s linear infinite"></div>${sparks(30)}${confetti(90)}
       <div class="lsub bang" style="--d:.2s">${esc(o.track.name)} · COMPLETE</div>
@@ -602,7 +778,7 @@ function nextCine(){
       <div class="ltitle bang" style="--d:${tEnd}s">LEGENDS ASSEMBLE</div>
       <div class="lsub bang" style="--d:${tEnd+.4}s">YOU DID SOMETHING EXTRAORDINARY</div>
       <div class="qt" id="qt"></div>
-      <div class="cbtns" style="animation-delay:${tEnd+1}s"><button class="btn" id="cGo">SEE MY CERTIFICATE 🏆</button></div><div class="flash" style="animation-delay:${tEnd}s"></div></div>`;
+      <div class="cbtns" style="animation-delay:${tEnd+1}s"><button class="btn" id="cGo">SEE MY CERTIFICATE</button></div><div class="flash" style="animation-delay:${tEnd}s"></div></div>`;
     sfxAssemble(team.length);
     const nm=S.name||h.name; const msg=`${nm}, you have done something extraordinary. The whole team salutes you.`;
     typeQ(msg,(tEnd+.8)*1000); setTimeout(()=>{if(cineOn)speak('Legends, assemble! '+msg,'aegis');},(tEnd+.6)*1000);
